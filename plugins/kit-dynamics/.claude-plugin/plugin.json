@@ -1,0 +1,17 @@
+{
+  "name": "kit-dynamics",
+  "description": "Instala tudo de uma vez: skills próprias e plugins essenciais para Dynamics 365",
+  "author": {
+    "name": "Olavo Carvalho"
+  },
+  "dependencies": [
+    "meus-padroes",
+    "mattpocock-skills",
+    "dotnet",
+    "dataverse",
+    "model-apps",
+    "pcf",
+    "power-automate",
+    "powerbi-authoring"
+  ]
+}

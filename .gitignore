@@ -1,0 +1,4 @@
+.env
+*.snk
+.DS_Store
+Thumbs.db

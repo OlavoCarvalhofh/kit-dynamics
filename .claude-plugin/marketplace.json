@@ -1,0 +1,153 @@
+{
+  "name": "olavo-skills",
+  "description": "Skills para Dynamics 365, Dataverse, Power Platform e Power BI",
+  "owner": {
+    "name": "Olavo Carvalho"
+  },
+  "plugins": [
+    {
+      "name": "kit-dynamics",
+      "source": "./plugins/kit-dynamics",
+      "description": "Instala tudo de uma vez: skills próprias e plugins essenciais para Dynamics 365"
+    },
+    {
+      "name": "meus-padroes",
+      "source": "./plugins/meus-padroes",
+      "description": "Skills próprias: padrões e rotinas de trabalho"
+    },
+    {
+      "name": "mattpocock-skills",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/mattpocock/skills.git"
+      },
+      "description": "Processo de engenharia: grill, spec, tickets, TDD, diagnóstico e revisão (Matt Pocock)"
+    },
+    {
+      "name": "dotnet",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dotnet/skills.git",
+        "path": "plugins/dotnet"
+      },
+      "description": "C# e .NET: refatoração, MSBuild, mudanças incompatíveis e servidor de linguagem (Microsoft)"
+    },
+    {
+      "name": "dotnet-test",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dotnet/skills.git",
+        "path": "plugins/dotnet-test"
+      },
+      "description": "Testes em .NET (Microsoft)"
+    },
+    {
+      "name": "dataverse",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/Dataverse-skills.git",
+        "path": ".github/plugins/dataverse"
+      },
+      "description": "Dataverse: tabelas, dados, consultas, soluções, segurança (Microsoft)"
+    },
+    {
+      "name": "model-apps",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-platform-skills.git",
+        "path": "plugins/model-apps"
+      },
+      "description": "Apps model-driven e páginas generativas (Microsoft)"
+    },
+    {
+      "name": "pcf",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-platform-skills.git",
+        "path": "plugins/pcf"
+      },
+      "description": "Componentes PCF: criar, testar e publicar (Microsoft)"
+    },
+    {
+      "name": "power-automate",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-platform-skills.git",
+        "path": "plugins/power-automate"
+      },
+      "description": "Criar, depurar e gerenciar fluxos do Power Automate (Microsoft)"
+    },
+    {
+      "name": "powerbi-authoring",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/skills-for-fabric.git",
+        "path": "plugins/powerbi-authoring"
+      },
+      "description": "Modelos semânticos, DAX e relatórios Power BI (Microsoft)"
+    },
+    {
+      "name": "canvas-apps",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-platform-skills.git",
+        "path": "plugins/canvas-apps"
+      },
+      "description": "Canvas Apps. Exige .NET 10 SDK (Microsoft)"
+    },
+    {
+      "name": "code-apps-preview",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-platform-skills.git",
+        "path": "plugins/code-apps"
+      },
+      "description": "Power Apps em código, em preview (Microsoft)"
+    },
+    {
+      "name": "power-pages",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-platform-skills.git",
+        "path": "plugins/power-pages"
+      },
+      "description": "Sites Power Pages (Microsoft)"
+    },
+    {
+      "name": "powercat-dataverse",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-cat-skills.git",
+        "path": "plugins/powercat-dataverse"
+      },
+      "description": "Consultas Web API: OData, FetchXML e diagnóstico (Power CAT)"
+    },
+    {
+      "name": "powercat-overflow",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-cat-skills.git",
+        "path": "plugins/powercat-overflow"
+      },
+      "description": "Revisão de fluxos dentro de uma solução .zip (Power CAT)"
+    },
+    {
+      "name": "powercat-canvas-apps",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-cat-skills.git",
+        "path": "plugins/powercat-canvas-apps"
+      },
+      "description": "Análise de desempenho de Canvas Apps (Power CAT)"
+    },
+    {
+      "name": "powercat-architecture-advisor",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/power-cat-skills.git",
+        "path": "plugins/powercat-architecture-advisor"
+      },
+      "description": "Consultor de arquitetura Power Platform (Power CAT)"
+    }
+  ]
+}
