@@ -31,7 +31,7 @@ No PreOperation, altere o `Target` direto. Chamar `Update` no próprio registro 
 - **`Target` no Update só traz as colunas enviadas.** Use `Contains`. Para o valor anterior ou completo, use pre image com colunas escolhidas, não um `Retrieve` a mais.
 - **Coluna enviada não quer dizer valor alterado.** Se importa, compare com a pre image.
 - **Coluna presente com valor nulo** é o usuário limpando o campo. Trate separado de coluna ausente.
-- **Erro para o usuário:** `InvalidPluginExecutionException` com mensagem clara em português. Detalhe técnico vai só para o `ITracingService`.
+- **Erro para o usuário:** `InvalidPluginExecutionException` com mensagem clara, no idioma dos usuários do sistema. Detalhe técnico vai só para o `ITracingService`.
 - **Consulta:** liste as colunas. `new ColumnSet(true)` não.
 - **Sem** `ExecuteMultipleRequest`, `ExecuteTransactionRequest`, threads ou execução paralela.
 - **HTTP externo:** evite em passo síncrono. Se for inevitável, defina timeout curto e `KeepAlive = false`.

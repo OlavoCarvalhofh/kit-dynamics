@@ -5,7 +5,7 @@ description: Entrevista de início de projeto ou demanda grande em Dynamics 365,
 
 # Novo projeto
 
-Chame a ferramenta Skill duas vezes: `mattpocock-skills:grilling` e `mattpocock-skills:domain-modeling`. Conduza tudo em português. Se elas não estiverem instaladas, avise e entreviste do mesmo jeito: rodadas de perguntas numeradas, cada uma com a resposta que você recomenda.
+Chame a ferramenta Skill duas vezes: `mattpocock-skills:grilling` e `mattpocock-skills:domain-modeling`. Conduza tudo no idioma em que o usuário escreve. Se elas não estiverem instaladas, avise e entreviste do mesmo jeito: rodadas de perguntas numeradas, cada uma com a resposta que você recomenda.
 
 Antes da primeira rodada, leia `CLAUDE.md`, `GLOSSARY.md`, `docs/` e a solução exportada, se existirem. Não pergunte o que já está escrito ali.
 

@@ -2,6 +2,10 @@
   <img src="./assets/banner.png" alt="Kit Dynamics: skills em português para Dynamics 365 e Power Platform no Claude Code, por Olavo Carvalho" width="720">
 </p>
 
+<p align="center">
+  <strong>Português</strong> | <a href="./README.en.md">English</a>
+</p>
+
 # Kit Dynamics
 
 **Skills para quem desenvolve em Dynamics 365 e Power Platform com o Claude Code.**

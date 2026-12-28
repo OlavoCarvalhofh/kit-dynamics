@@ -23,7 +23,7 @@ Explique em uma frase o porquê de cada escolha importante. O usuário aprende c
 - **`setValue` não dispara OnChange.** Se precisar, chame `fireOnChange()`, com cuidado para não criar loop.
 - **Chamadas sempre assíncronas:** `Xrm.WebApi` com `await`. `XMLHttpRequest` síncrono trava a tela.
 - **Consulta:** sempre com `$select`. Escape valor digitado: aspas simples viram duas, e use `encodeURIComponent`.
-- **Erro:** mostre mensagem em português e registre o detalhe no console, sem dado pessoal.
+- **Erro:** mostre mensagem clara, no idioma dos usuários do sistema, e registre o detalhe no console, sem dado pessoal.
 - **Evite resposta atrasada:** ao voltar de uma chamada, confira se o valor do campo ainda é o que você consultou.
 
 ## OnSave
