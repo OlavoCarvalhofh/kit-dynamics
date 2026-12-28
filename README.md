@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.png" alt="Kit Dynamics: skills em português para Dynamics 365 e Power Platform no Claude Code, por Olavo Carvalho" width="100%">
+  <img src="./assets/banner.png" alt="Kit Dynamics: skills em português para Dynamics 365 e Power Platform no Claude Code, por Olavo Carvalho" width="720">
 </p>
 
 # Kit Dynamics
