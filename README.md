@@ -115,13 +115,62 @@ flowchart LR
 
 ### Skills próprias: `meus-padroes`
 
-O Claude usa sozinho quando o assunto aparece, ou você chama com `/meus-padroes:nome`.
+O Claude usa sozinho quando o assunto aparece, ou você chama pelo nome.
 
-- **[novo-projeto](./plugins/meus-padroes/skills/novo-projeto/SKILL.md)**: entrevista de início de projeto ou demanda grande.
-- **[arquiteto](./plugins/meus-padroes/skills/arquiteto/SKILL.md)**: escolhe tecnologia e revisa desenho de solução. Baseada nas áreas da antiga PL-600.
-- **[plugin-dataverse](./plugins/meus-padroes/skills/plugin-dataverse/SKILL.md)**: escreve, registra, depura e testa plugin em C#.
-- **[javascript-forms](./plugins/meus-padroes/skills/javascript-forms/SKILL.md)**: script de formulário com a Client API e a Web API.
-- **[azure-boards](./plugins/meus-padroes/skills/azure-boards/SKILL.md)**: consulta, cria e atualiza itens no Azure DevOps.
+#### [novo-projeto](./plugins/meus-padroes/skills/novo-projeto/SKILL.md)
+
+Entrevista você antes de sair código. São rodadas de perguntas, cada uma com uma resposta recomendada, até não sobrar decisão em aberto.
+
+- **Quando usar:** Vai começar um projeto, uma solução ou uma demanda grande.
+- **O que você recebe:** `docs/projeto.md` com escopo, decisões, riscos e perguntas em aberto, mais um glossário do projeto.
+
+```
+/meus-padroes:novo-projeto controle de contratos com aprovação e aviso de vencimento
+```
+
+#### [arquiteto](./plugins/meus-padroes/skills/arquiteto/SKILL.md)
+
+Separa as decisões que existem no seu texto e recomenda uma tecnologia para cada uma. Leva em conta volume, falha, licença e quem vai manter.
+
+- **Quando usar:** Está em dúvida entre Power Automate, Azure Functions, plugin ou outra opção, ou quer revisar um desenho.
+- **O que você recebe:** O veredito primeiro, depois o motivo, o que faria mudar de ideia e os riscos.
+
+```
+/meus-padroes:arquiteto importar 200 mil registros por noite de um sistema legado
+```
+
+#### [plugin-dataverse](./plugins/meus-padroes/skills/plugin-dataverse/SKILL.md)
+
+Escreve plugin C# com as regras do Dataverse: etapa certa, imagens, colunas de filtro, tratamento de erro e proteção contra loop.
+
+- **Quando usar:** Precisa validar, calcular ou bloquear algo no servidor, ou tem um plugin com erro ou lento.
+- **O que você recebe:** Código, tabela de registro do passo, casos de teste e como publicar e voltar atrás.
+
+```
+/meus-padroes:plugin-dataverse impedir data final anterior à data inicial
+```
+
+#### [javascript-forms](./plugins/meus-padroes/skills/javascript-forms/SKILL.md)
+
+Escreve script de formulário com a Client API atual, sem `Xrm.Page` e sem mexer no HTML da página.
+
+- **Quando usar:** Quer mostrar, esconder, preencher ou validar campo na tela e a business rule não resolve.
+- **O que você recebe:** Código, tabela de eventos para registrar e o que testar.
+
+```
+/meus-padroes:javascript-forms preencher o e-mail quando escolher o contato
+```
+
+#### [azure-boards](./plugins/meus-padroes/skills/azure-boards/SKILL.md)
+
+Consulta, cria e atualiza itens do Azure Boards. Procura duplicados e mostra o item antes de criar.
+
+- **Quando usar:** Quer abrir uma tarefa ou bug, ver o que está com você ou escrever critérios de aceite.
+- **O que você recebe:** Item com descrição, critérios em Dado / Quando / Então e ligação com o item pai.
+
+```
+/meus-padroes:azure-boards abrir um bug: o formulário não salva sem telefone
+```
 
 ### Incluídos no kit
 
@@ -134,6 +183,144 @@ O Claude usa sozinho quando o assunto aparece, ou você chama com `/meus-padroes
 | `powerbi-authoring` | Modelos semânticos, DAX e relatórios | [Microsoft](https://github.com/microsoft/skills-for-fabric) |
 | `dotnet` | Refatoração de C# e problemas de build | [.NET](https://github.com/dotnet/skills) |
 | `mattpocock-skills` | Entrevista, especificação, TDD, diagnóstico e revisão | [Matt Pocock](https://github.com/mattpocock/skills) |
+
+#### Todas as skills do kit
+
+Clique para abrir. Para chamar: `/plugin:skill`, como em `/dataverse:dv-connect`.
+
+<details>
+<summary><strong>dataverse</strong>: Dados e estrutura (10 skills)</summary>
+
+<br>
+
+| Skill | O que faz |
+|---|---|
+| `dv-connect` | Instala as ferramentas, autentica e conecta ao ambiente. Comece por ela. |
+| `dv-overview` | Contexto geral e regras de segurança. O Claude lê antes das outras. |
+| `dv-metadata` | Cria e altera tabelas, colunas, relacionamentos, formulários e views. |
+| `dv-data` | Cria, altera, exclui e importa registros, inclusive em massa ou de CSV. |
+| `dv-query` | Lê, filtra, agrupa e analisa registros. |
+| `dv-solution` | Cria, exporta e importa soluções, e leva entre ambientes. |
+| `dv-security` | Funções de segurança, usuários, usuários de aplicativo e unidades de negócio. |
+| `dv-admin` | Exclusão em massa, retenção, auditoria e configurações do ambiente. |
+| `erp-xpp` | Desenvolvimento X++ para Finance and Operations. |
+| `erp-sql` | Leitura temporária por SQL em ambiente de desenvolvimento do Finance and Operations. |
+
+</details>
+
+<details>
+<summary><strong>power-automate</strong>: Fluxos (11 skills)</summary>
+
+<br>
+
+| Skill | O que faz |
+|---|---|
+| `setup` | Instala os pré-requisitos. Rode primeiro. |
+| `create-flow` | Cria um fluxo com você, passo a passo. |
+| `build-flow` | Monta o fluxo inteiro a partir de uma descrição. |
+| `browse-flows` | Lista ambientes e fluxos. |
+| `manage-flows` | Edita, publica, testa e exclui fluxos, e gera inventário. |
+| `debug-flow` | Descobre por que uma execução falhou. |
+| `diagnose-flow` | Investiga a fundo uma execução específica. |
+| `manage-desktop-flows` | Fluxos de desktop (RPA) e grupos de máquinas. |
+| `route-environments` | Explica para qual ambiente os criadores são direcionados. |
+| `telemetry` | Liga ou desliga o envio de dados de uso. |
+| `report-issue` | Relata um problema do plugin à Microsoft. |
+
+</details>
+
+<details>
+<summary><strong>model-apps</strong>: Apps model-driven (4 skills)</summary>
+
+<br>
+
+| Skill | O que faz |
+|---|---|
+| `app-builder` | Monta um app model-driven a partir da descrição: tabelas, formulários, views, regras e navegação. |
+| `genpage` | Cria e atualiza páginas generativas em React e Fluent UI. |
+| `telemetry` | Liga ou desliga o envio de dados de uso. |
+| `report-issue` | Relata um problema do plugin à Microsoft. |
+
+</details>
+
+<details>
+<summary><strong>pcf</strong>: Componentes de tela (3 skills)</summary>
+
+<br>
+
+| Skill | O que faz |
+|---|---|
+| `pcf` | Cria, testa, atualiza e publica componentes PCF de campo e de lista. |
+| `telemetry` | Liga ou desliga o envio de dados de uso. |
+| `report-issue` | Relata um problema do plugin à Microsoft. |
+
+</details>
+
+<details>
+<summary><strong>powerbi-authoring</strong>: Modelos e relatórios (2 skills)</summary>
+
+<br>
+
+| Skill | O que faz |
+|---|---|
+| `semantic-model-authoring` | Cria e revisa modelos semânticos: medidas DAX, relacionamentos, permissões e publicação. |
+| `powerbi-report-cli` | Planeja, monta, visualiza e publica relatórios, com sugestão de visuais. |
+
+</details>
+
+<details>
+<summary><strong>dotnet</strong>: C# e build (5 skills)</summary>
+
+<br>
+
+| Skill | O que faz |
+|---|---|
+| `csharp-expert` | Identifica o tipo de tarefa e encaminha para a skill certa. |
+| `csharp-refactoring` | Reorganiza o código sem mudar o comportamento. |
+| `dotnet-breaking-changes` | Avisa quando uma mudança pode quebrar quem usa o seu código. |
+| `msbuild` | Resolve erros de build, restore e NuGet. |
+| `setup-local-sdk` | Instala uma versão do SDK só para o projeto. |
+
+</details>
+
+<details>
+<summary><strong>mattpocock-skills</strong>: Método de trabalho (27 skills)</summary>
+
+<br>
+
+As marcadas com ✋ só rodam quando você chama.
+
+| Skill | O que faz |
+|---|---|
+| `ask-matt` ✋ | Não sabe qual usar? Ela indica. |
+| `grill-me` ✋ | Entrevista você sobre uma ideia ou plano. |
+| `grill-with-docs` ✋ | A mesma entrevista, registrando glossário e decisões. |
+| `grilling` | O método de entrevista que as outras usam. |
+| `domain-modeling` | Define os termos do projeto e registra decisões importantes. |
+| `to-spec` ✋ | Transforma a conversa em especificação. |
+| `to-tickets` ✋ | Quebra a especificação em tarefas com dependências. |
+| `implement` ✋ | Constrói o que está na especificação ou nas tarefas. |
+| `implement-spec` ✋ | Constrói a especificação inteira, com várias tarefas em paralelo. |
+| `wayfinder` ✋ | Planeja trabalho grande demais para uma sessão só. |
+| `triage` ✋ | Organiza a fila de chamados. |
+| `prototype` | Faz um protótipo descartável para tirar uma dúvida. |
+| `research` | Pesquisa em fontes confiáveis e salva o resultado. |
+| `tdd` | Desenvolve com o teste escrito antes. |
+| `diagnosing-bugs` | Investiga erro difícil com método, da reprodução ao teste. |
+| `code-review` | Revisa contra os padrões do projeto e contra o que foi pedido. |
+| `codebase-design` | Ajuda a desenhar módulos simples de usar. |
+| `improve-codebase-architecture` ✋ | Aponta onde a estrutura do código pode melhorar. |
+| `pr` | Escreve a descrição do pull request. |
+| `retro` ✋ | Sugere melhorias depois de uma sessão. |
+| `wizard` | Gera um roteiro interativo para passos manuais. |
+| `handoff` ✋ | Resume a conversa para outra sessão continuar. |
+| `teach` ✋ | Ensina um assunto ao longo de várias sessões. |
+| `to-questionnaire` ✋ | Monta um questionário para quem tem a resposta. |
+| `wait-what` ✋ | Não entendeu a resposta? Ela explica de novo. |
+| `writing-for-agents` | Ajuda a escrever skills e `CLAUDE.md`. |
+| `setup-matt-pocock-skills` ✋ | Configura o repositório para as skills de tarefas. |
+
+</details>
 
 ### Opcionais
 
