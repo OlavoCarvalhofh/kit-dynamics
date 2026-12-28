@@ -6,7 +6,7 @@
   <a href="./README.md">Português</a> | <strong>English</strong>
 </p>
 
-# Kit Dynamics
+# Kit Dynamics: Claude Code skills for Dynamics 365 and Power Platform
 
 **Skills for people who build on Dynamics 365 and Power Platform with Claude Code.**
 
